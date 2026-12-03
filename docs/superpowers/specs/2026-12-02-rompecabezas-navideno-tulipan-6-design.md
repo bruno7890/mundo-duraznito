@@ -1,0 +1,12 @@
+# Diseño: rompecabezas navideño del sexto tulipán
+
+- **Intención:** convertir el sexto tulipán en una actividad para armar el retrato navideño del regalo, tanto en computadora como en teléfono.
+- **Material encontrado:** `puzzle/pieza_01.png` a `pieza_09.png`, cada una de 418 × 418 px, y `puzzle/Retrato navideño de elfa gótica.png`, de 1254 × 1254 px. Las piezas forman una cuadrícula 3×3 en orden de lectura: 01–03 arriba, 04–06 en medio y 07–09 abajo.
+- **Experiencia:** al abrir la cartita, mostrar únicamente las nueve piezas mezcladas dentro de un tablero 3×3, sin imagen de referencia. Las piezas comienzan desordenadas dentro de las nueve casillas; arrastrar una pieza con mouse o dedo sobre otra intercambia sus posiciones y la encaja en la cuadrícula. También se puede seleccionar una pieza y luego otra con toque/teclado como alternativa accesible.
+- **Final:** cuando las nueve piezas estén en su lugar, revelar la imagen final y lanzar una celebración breve de nieve y bastones de caramelo, además de detalles navideños. No añadir audio.
+- **Compatibilidad:** usar Pointer Events para compartir la interacción de mouse y toque; objetivos y piezas con tamaño adaptable, sin depender del drag-and-drop nativo del navegador.
+- **Audio y cierre:** el rompecabezas es silencioso; conserva las reglas de sonido existentes. Al cerrar la cartita o abrir otro tulipán, detener animaciones y reiniciar el tablero.
+- **Enfoques considerados:** (1) arrastrar piezas con Pointer Events y encaje a casillas amplias — elegido por ser natural con mouse y táctil; (2) tocar pieza y luego casilla — alternativa más accesible a dedos pequeños, pero menos parecida a armar; (3) drag-and-drop HTML nativo — descartado porque su soporte táctil varía entre navegadores.
+- **Elección de implementación:** como las nueve piezas llenan exactamente una cuadrícula 3×3, arrastrar sobre otra pieza intercambia ambas (en vez de usar un tablero vacío y una bandeja separada); esto mantiene las nueve piezas visibles en el tablero y permite armar por reordenamiento.
+- **No objetivos:** cambiar las imágenes, añadir vista previa de la solución, temporizador, puntuación, servicios externos o dependencia nueva.
+- **Validación:** pruebas unitarias de mezcla, colocación correcta/incorrecta y detección de victoria; prueba de tipos y build; comprobar que el foco/entrada por teclado ofrece una alternativa básica para colocar piezas.

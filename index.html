@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#211316" />
+    <meta
+      name="description"
+      content="Un pequeño regalo interactivo preparado para Duraznito."
+    />
+    <title>Para Duraznito</title>
+  </head>
+  <body>
+    <main id="app" class="app">
+      <section id="screen-entry" class="screen screen--entry" aria-labelledby="entry-title">
+        <div class="entry-glow" aria-hidden="true"></div>
+        <header class="entry-heading">
+          <p class="entry-kicker">un regalo para</p>
+          <h1 id="entry-title">Duraznito</h1>
+          <p class="entry-invitation">Primero, una canasta.</p>
+        </header>
+
+        <div class="court" aria-label="Cancha de básquet">
+          <div class="backboard" aria-hidden="true">
+            <span class="backboard__square"></span>
+            <span class="rim"></span>
+            <span class="net"></span>
+          </div>
+          <svg class="trajectory" viewBox="0 0 420 300" preserveAspectRatio="none" aria-hidden="true">
+            <g id="trajectory-dots"></g>
+          </svg>
+          <button class="basketball" id="basketball" type="button" aria-label="Arrastra el balón hacia el aro">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="47" />
+              <path d="M4 50h92M50 4c-16 18-23 34-23 46s7 28 23 46m0-92c16 18 23 34 23 46S66 78 50 96" />
+            </svg>
+          </button>
+          <div class="confetti" id="confetti" aria-hidden="true"></div>
+          <span class="court-line court-line--arc" aria-hidden="true"></span>
+          <span class="court-line court-line--center" aria-hidden="true"></span>
+        </div>
+
+        <footer class="entry-actions">
+          <p class="entry-hint" id="entry-hint" aria-live="polite">Arrastra el balón hacia el aro</p>
+          <button id="enter-garden" class="button button--enter" type="button" disabled>
+            Entrar al jardín
+          </button>
+        </footer>
+      </section>
+
+      <section id="screen-garden" class="screen screen--garden" aria-labelledby="garden-title" hidden>
+        <canvas id="sunset-canvas" class="sunset-canvas" aria-hidden="true"></canvas>
+        <div class="garden-vignette" aria-hidden="true"></div>
+        <header class="garden-header">
+          <div>
+            <p class="garden-kicker">hecho con cariño</p>
+            <h1 id="garden-title">Para Duraznito</h1>
+          </div>
+          <button id="sound-toggle" class="icon-button" type="button" aria-label="Silenciar música">
+            <svg class="icon icon--sound" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+              <path d="M16 9a5 5 0 0 1 0 6M18.5 6a9 9 0 0 1 0 12"></path>
+            </svg>
+            <svg class="icon icon--muted" viewBox="0 0 24 24" aria-hidden="true" hidden>
+              <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+              <path d="m17 9 5 6m0-6-5 6"></path>
+            </svg>
+          </button>
+        </header>
+
+        <p class="garden-invitation">Recorre el jardín y toca un tulipán</p>
+        <div id="flower-hotspots" class="flower-hotspots" role="group" aria-label="Seis tulipanes">
+          <button class="flower-hotspot" type="button" data-flower="0" aria-label="Abrir el tulipán 1"></button>
+          <button class="flower-hotspot" type="button" data-flower="1" aria-label="Abrir el tulipán 2"></button>
+          <button class="flower-hotspot" type="button" data-flower="2" aria-label="Abrir el tulipán 3"></button>
+          <button class="flower-hotspot" type="button" data-flower="3" aria-label="Abrir el tulipán 4"></button>
+          <button class="flower-hotspot" type="button" data-flower="4" aria-label="Abrir el tulipán 5"></button>
+          <button class="flower-hotspot" type="button" data-flower="5" aria-label="Abrir el tulipán 6"></button>
+        </div>
+        <div class="garden-controls" data-ui="true">
+          <button id="move-stick" class="move-stick" type="button" aria-label="Joystick virtual: arrastra para caminar">
+            <span class="move-stick__knob" aria-hidden="true"></span>
+          </button>
+          <p class="garden-controls__hint">
+            <span class="garden-controls__desktop-hint">WASD para caminar · arrastra para mirar</span>
+            <span class="garden-controls__mobile-hint">Joystick para caminar · arrastra para mirar</span>
+          </p>
+        </div>
+        <button id="back-to-entry" class="back-link" type="button">
+          Volver a la cancha
+        </button>
+        <section id="wand-game" class="wand-game" aria-label="Aventura de la súper varita" hidden>
+          <p id="wand-status" class="wand-game__status" role="status" aria-live="polite">
+            Toca un escorpión para apuntar.
+          </p>
+          <button id="cast-spell" class="button wand-game__cast" type="button" disabled>
+            Lanzar hechizo
+          </button>
+          <button id="exit-wand-game" class="back-link wand-game__exit" type="button">
+            Volver al jardín
+          </button>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="gift-card" class="gift-card" aria-labelledby="gift-card-title">
+      <form method="dialog">
+        <button class="icon-button gift-card__close" aria-label="Cerrar cartita">
+          <span aria-hidden="true">×</span>
+        </button>
+      </form>
+      <p class="gift-card__eyebrow">una sorpresa para ti</p>
+      <h2 id="gift-card-title">Tulipán</h2>
+      <p id="gift-card-copy" class="gift-card__copy">
+        Aquí guardaremos una cartita especial para Duraznito.
+      </p>
+      <a
+        id="flower-external-link"
+        class="flower-external-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        Ver películas de Harry Potter
+      </a>
+      <section id="fairy-tale-book" class="fairy-tale-book" aria-label="Libro de cuento" hidden>
+        <p id="fairy-tale-text" class="fairy-tale-book__text"></p>
+        <div class="fairy-tale-book__controls" aria-label="Controles de narración">
+          <button id="narration-play" class="button media-button" type="button">Escuchar cuento</button>
+          <button id="narration-pause" class="button media-button" type="button" hidden>Pausar</button>
+          <button id="narration-resume" class="button media-button" type="button" hidden>Continuar</button>
+          <button id="narration-stop" class="button media-button media-button--quiet" type="button" hidden>Detener</button>
+        </div>
+        <p id="narration-status" class="media-status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="flower-video-panel" class="flower-video-panel" aria-label="Video del quinto tulipán" hidden>
+        <video id="flower-video" class="flower-video" playsinline preload="none"></video>
+        <button id="video-toggle" class="button media-button" type="button">Reproducir video</button>
+        <p id="video-status" class="media-status" role="status" aria-live="polite"></p>
+      </section>
+      <section id="song-player" class="song-player" aria-label="Reproductor musical" hidden>
+        <div id="vinyl-record" class="vinyl-record" aria-hidden="true">
+          <span class="vinyl-record__label"></span>
+        </div>
+        <p id="song-title" class="song-player__title"></p>
+        <div class="song-player__controls" aria-label="Controles de canciones">
+          <button id="song-previous" class="button media-button media-button--quiet" type="button" aria-label="Canción anterior">Anterior</button>
+          <button id="song-toggle" class="button media-button" type="button">Reproducir</button>
+          <button id="song-next" class="button media-button media-button--quiet" type="button" aria-label="Canción siguiente">Siguiente</button>
+        </div>
+        <p id="song-status" class="media-status" role="status" aria-live="polite"></p>
+        <audio id="song-audio" preload="none" hidden></audio>
+      </section>
+      <section id="puzzle-panel" class="puzzle-panel" aria-label="Rompecabezas navideño" hidden>
+        <p id="puzzle-status" class="media-status" role="status" aria-live="polite"></p>
+        <div id="puzzle-board" class="puzzle-board" role="group" aria-label="Tablero de nueve piezas"></div>
+        <img id="puzzle-final-image" class="puzzle-final-image" alt="Retrato navideño completado" hidden />
+        <div id="puzzle-celebration" class="puzzle-celebration" aria-hidden="true" hidden></div>
+      </section>
+      <button id="claim-wand" class="button wand-claim" type="button" hidden>
+        Reclamar la súper varita mágica
+      </button>
+    </dialog>
+
+    <audio id="background-audio" src="./cancion-fondo.mp3" preload="none" loop></audio>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
